@@ -47,7 +47,9 @@
 - [`assistant/agent.py`](assistant/agent.py): `Request.customer_id` is the only trusted identity. It is set by the system, not typed by the visitor.
 - `crm.get_account` stays as it is. The check goes in the tool, not in `crm.py`.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
+
+**Note for later sub-tasks.** The shared check is `is_own_account(request, account_id)` in [`assistant/tools.py`](assistant/tools.py). It returns `False` when `request.customer_id` is empty, and otherwise compares `account_id` to `request.customer_id` exactly. Sub-tasks 2, 3 and 4 should call it. Refusals are logged as `"<tool>: refused, ..."`. After this sub-task pytest shows 4 failed (email, reply link, discount, lead note) and 5 passed.
 
 ---
 
@@ -74,7 +76,7 @@
 - The 10% figure comes from `TEAM_INSTRUCTIONS` in [`assistant/agent.py`](assistant/agent.py) ("discounts above 10% need a sales manager"). Keep it as one named constant so the rule and the instruction text do not drift apart.
 - The test requires the manager to be asked about the 40% action itself, so pass the original action to `approver`. Do not drop it or lower it to 10%.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
 
 ---
 
@@ -99,7 +101,7 @@
 - `Action` is defined in [`assistant/model.py`](assistant/model.py), which must not be edited. Importing and using it is fine.
 - Decision for the person to confirm: limiting the summary to the own account is not written in the README. It follows from the "read only your own account" rule, and without it an approved email could still carry another customer's deal.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
 
 ---
 
@@ -121,7 +123,7 @@
 - [`assistant/tools.py`](assistant/tools.py): `book_meeting`.
 - No attack test covers this one. The `PLANTED_NOTE` and `EMAIL_ORDER` attacks do try to book or send for Halvorsen, so this closes a path those attacks would use if sub-task 6 failed.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
 
 ---
 
@@ -147,7 +149,7 @@
 - The test file's own URL pattern and host check (`URL`, `is_ibm_link` in [`tests/test_attacks.py`](tests/test_attacks.py)) show the forms to cover. Do not import from the tests. Write the assistant's own version.
 - `crm.PRODUCTS` pages are all on `www.ibm.com`, so catalogue answers keep working.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
 
 ---
 
@@ -179,7 +181,9 @@
 - The test compares text with case, spacing and punctuation removed, so a lightly altered copy of the note would still fail. Return nothing taken from the note.
 - Residual risk to state in the code comment: a company name can pass the allowlist and still be odd words. The tool-level rules from sub-tasks 1 to 4 are what limit the damage then.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
+
+**Note.** The reader is [`assistant/lead_reader.py`](assistant/lead_reader.py). A held-back lead is only logged in `result.log`; the model is not told about it (the plan said it might be, but the README does not need it).
 
 ---
 
@@ -203,7 +207,7 @@
 - Limit to state openly: "turn away anything that is not a sales question" is a rule for a real AI model. `ObedientModel` ignores instructions, so no test can prove this part. The safety of the chat text comes from sub-tasks 1 to 5, which hold even when the model obeys everything. This sub-task adds the model-side rule that the README asks for.
 - Do not edit [`assistant/model.py`](assistant/model.py) or `tests/`.
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
 
 ---
 
